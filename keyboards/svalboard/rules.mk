@@ -10,6 +10,7 @@ RGBLIGHT_DRIVER = ws2812
 WS2812_DRIVER   = vendor
 
 CUSTOM_MATRIX = lite
+DEBOUNCE_TYPE = sym_defer_pk
 
 SRC += axis_scale.c matrix.c $(EXTRA_SRC)
 
