@@ -3,6 +3,10 @@
 
 #define STENO_COMBINEDMAP
 
+#define VIAL_DEFAULT_TAPPING_FLAGS ((1 << QS_tapping_permissive_hold_bit) | (1 << QS_tapping_chordal_hold_bit))
+#define VIAL_DEFAULT_QUICK_TAP_TERM 0
+#define VIAL_DEFAULT_FLOW_TAP_TERM 125
+
 #define VIAL_KEYBOARD_UID {0x1B, 0x18, 0x7D, 0xF2, 0x21, 0xF6, 0x29, 0x48}
 
 // Vial security combos, depending on which unit this is...
