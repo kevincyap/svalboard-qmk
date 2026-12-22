@@ -2,4 +2,5 @@ VIA_ENABLE = yes
 VIAL_ENABLE = yes
 VIAL_INSECURE ?= yes
 
-SRC += ../features/achordion.c
+STENO_ENABLE = yes
+STENO_PROTOCOL = geminipr

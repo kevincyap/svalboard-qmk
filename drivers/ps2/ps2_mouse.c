@@ -198,8 +198,8 @@ static inline void ps2_mouse_convert_report_to_hid(ps2_mouse_report_t *ps2_repor
     y *= PS2_MOUSE_Y_MULTIPLIER;
 
     // Constrain xy values to valid range
-    mouse_report->x = min(max(XY_REPORT_MIN, x), XY_REPORT_MAX);
-    mouse_report->y = min(max(XY_REPORT_MIN, y), XY_REPORT_MAX);
+    mouse_report->x = CONSTRAIN_HID_XY(x);
+    mouse_report->y = CONSTRAIN_HID_XY(y);
 
     // invert coordinate of y to conform to USB HID mouse
     mouse_report->y = -mouse_report->y;
@@ -232,3 +232,10 @@ static inline void ps2_mouse_enable_scrolling(void) {
     PS2_MOUSE_SEND(PS2_MOUSE_GET_DEVICE_ID, "Finished enabling scroll wheel");
     wait_ms(20);
 }
+
+const pointing_device_driver_t ps2_mouse_pointing_device_driver = {
+    .init = ps2_mouse_init,
+    .get_report = ps2_mouse_get_report,
+    .get_cpi = ps2_mouse_get_cpi,
+    .set_cpi = ps2_mouse_set_cpi,
+};
