@@ -35,7 +35,9 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 
 enum layer {
     NORMAL,
-    NAVNAS,
+    NAVIGATION,
+    NUMBERS,
+    SYMBOLS,
     FUNC,
     BOARD_CONFIG = MH_AUTO_BUTTONS_LAYER - 1,
     MBO = MH_AUTO_BUTTONS_LAYER,
@@ -47,86 +49,110 @@ enum layer {
 int sval_macro_size = 0;
 uint8_t sval_macros[] = {0};
 const uint16_t PROGMEM keymaps[DYNAMIC_KEYMAP_LAYER_COUNT][MATRIX_ROWS][MATRIX_COLS] = {
-    /* ===== NORMAL ===== .*/
     [NORMAL] = LAYOUT(
-        /*     Center            North               East                South             West                Double*/
-        /*R1*/ KC_J              , KC_U              , KC_QUOTE          , KC_M            , KC_H              , KC_NO           ,
-        /*R2*/ KC_K              , KC_I              , KC_COLON          , KC_COMMA        , KC_Y              , KC_NO             ,
-        /*R3*/ KC_L              , KC_O              , LT(BOARD_CONFIG, KC_NO)  , KC_DOT   , KC_N              , KC_NO           ,
-        /*R4*/ KC_SEMICOLON      , KC_P              , KC_BSLS           , KC_SLASH        , KC_RBRC           , KC_NO          ,
-        /*L1*/ KC_F              , KC_R              , KC_G              , KC_V            , LSFT(KC_QUOTE)    , KC_NO            ,
-        /*L2*/ KC_D              , KC_E              , KC_T              , KC_C            , KC_GRAVE          , KC_NO         ,
-        /*L3*/ KC_S              , KC_W              , KC_B              , KC_X            , KC_ESCAPE         , KC_NO           ,
-        /*L4*/ KC_A              , KC_Q              , KC_LBRC           , KC_Z            , KC_DELETE         , KC_NO           ,
-        
-        /*     Down                 Pad                Up                  Nail            Knuckle             DoubleDown*/
-        /*RT*/ MO(NAVNAS)          , KC_SPACE        , KC_NO             , KC_BSPC         , KC_LALT           , MO(FUNC)             ,
-        /*LT*/ KC_LSFT       , LT(NAVNAS, KC_ENTER)  , KC_NO             , LGUI_T(KC_TAB)  , KC_LCTL           , KC_CAPS       
-        ),
+        /*     Center                 North                  East                   South                  West                   Double */
+        /*R1*/ RSFT_T(KC_J),          KC_U,                  KC_QUOTE,              KC_M,                  KC_H,                  KC_NO,
+        /*R2*/ RCTL_T(KC_K),          KC_I,                  LSFT(KC_SCLN),         KC_COMMA,              KC_Y,                  KC_NO,
+        /*R3*/ RALT_T(KC_L),          KC_O,                  KC_ESCAPE,             KC_DOT,                KC_N,                  KC_NO,
+        /*R4*/ RGUI_T(KC_SCLN),       KC_P,                  KC_BSLS,               KC_SLASH,              KC_EQUAL,              KC_NO,
+        /*L1*/ LSFT_T(KC_F),          KC_R,                  KC_G,                  KC_V,                  LSFT(KC_QUOTE),        KC_NO,
+        /*L2*/ LCTL_T(KC_D),          KC_E,                  KC_T,                  KC_C,                  KC_SCLN,               KC_NO,
+        /*L3*/ LALT_T(KC_S),          KC_W,                  KC_B,                  KC_X,                  KC_ESCAPE,             KC_NO,
+        /*L4*/ LGUI_T(KC_A),          KC_Q,                  KC_LBRC,               KC_Z,                  KC_DELETE,             KC_NO,
+        /*     Down                   Pad                    Up                     Nail                   Knuckle                DoubleDown */
+        /*RT*/ MO(NUMBERS),           KC_BSPC,               KC_DELETE,             LT(SYMBOLS, KC_ENTER), KC_NO,                 TG(MBO),
+        /*LT*/ LT(NAVIGATION, KC_NO), KC_SPACE,              MO(MBO),               KC_TAB,                KC_ESCAPE,             TG(MBO)
+    ),
 
-    [NAVNAS] = LAYOUT(
-        /*     Center            North               East               South             West              Double*/
-        /*R1*/ KC_7              , LSFT(KC_7)        , LSFT(KC_6)       , KC_LEFT         , KC_6            , KC_NO           ,
-        /*R2*/ KC_8              , LSFT(KC_8)        , KC_NO            , KC_UP           , LSFT(KC_MINUS)  , KC_NO           ,
-        /*R3*/ KC_9              , LSFT(KC_9)        , KC_NO            , KC_DOWN         , KC_INSERT       , KC_NO           ,
-        /*R4*/ KC_0              , LSFT(KC_0)        , KC_NO            , KC_RIGHT        , LSFT(KC_GRAVE)  , KC_NO           ,
-        /*L1*/ KC_4              , LSFT(KC_4)        , KC_5             , KC_END          , LSFT(KC_5)      , KC_NO           ,
-        /*L2*/ KC_3              , LSFT(KC_3)        , KC_MINUS         , KC_PGDN       , LSFT(KC_EQUAL)  , KC_NO           ,
-        /*L3*/ KC_2              , LSFT(KC_2)        , KC_DOT           , KC_PGUP         , KC_TRNS         , KC_NO           ,
-        /*L4*/ KC_1              , LSFT(KC_1)        , KC_EQUAL         , KC_HOME         , KC_TRNS         , KC_NO           ,
-        /*Down             Pad             Up              Nail            Knuckle         DoubleDown*/
-        /*RT*/ KC_TRNS           , KC_TRNS           , KC_TRNS          , KC_TRNS         , KC_TRNS         , KC_TRNS         ,
-        /*LT*/ KC_TRNS           , KC_TRNS           , KC_TRNS          , KC_TRNS         , KC_TRNS         , KC_TRNS         
-        ),
-    
-    /* ===== FUNCTION KEYS ===== */
+    [NAVIGATION] = LAYOUT(
+        /*     Center                 North                  East                   South                  West                   Double */
+        /*R1*/ KC_LSFT,               KC_UP,                 KC_RIGHT,              KC_DOWN,               KC_LEFT,               KC_NO,
+        /*R2*/ KC_LCTL,               KC_NO,                 KC_END,                KC_NO,                 KC_HOME,               KC_NO,
+        /*R3*/ KC_F9,                 KC_NO,                 KC_NO,                 KC_LGUI,               KC_INSERT,             KC_NO,
+        /*R4*/ KC_PAUSE,              KC_PGUP,               KC_NO,                 KC_PGDN,               KC_F11,                KC_NO,
+        /*L1*/ KC_LSFT,               KC_UP,                 KC_RIGHT,              KC_DOWN,               KC_LEFT,               KC_NO,
+        /*L2*/ KC_LCTL,               KC_NO,                 KC_END,                KC_NO,                 KC_HOME,               KC_NO,
+        /*L3*/ KC_LALT,               KC_NO,                 KC_NO,                 KC_NO,                 KC_ESCAPE,             KC_NO,
+        /*L4*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_LGUI,               KC_DELETE,             KC_NO,
+        /*     Down                   Pad                    Up                     Nail                   Knuckle                DoubleDown */
+        /*RT*/ KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS,
+        /*LT*/ KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS
+    ),
+
+    [NUMBERS] = LAYOUT(
+        /*     Center                 North                  East                   South                  West                   Double */
+        /*R1*/ KC_LSFT,               LSFT(KC_EQUAL),        LSFT(KC_6),            KC_MINUS,              LSFT(KC_MINUS),        KC_NO,
+        /*R2*/ KC_LCTL,               KC_TRNS,               KC_TRNS,               KC_COMMA,              KC_TRNS,               KC_NO,
+        /*R3*/ KC_LALT,               KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_NO,
+        /*R4*/ KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_LCTL,               KC_TRNS,               KC_NO,
+        /*L1*/ KC_6,                  KC_9,                  LSFT(KC_8),            KC_3,                  KC_TRNS,               KC_NO,
+        /*L2*/ KC_5,                  KC_8,                  LSFT(KC_2),            KC_2,                  LSFT(KC_SCLN),         KC_NO,
+        /*L3*/ KC_4,                  KC_7,                  LSFT(KC_BSLS),         KC_1,                  KC_EQUAL,              KC_NO,
+        /*L4*/ KC_GRAVE,              LSFT(KC_5),            KC_TRNS,               LSFT(KC_SCLN),         KC_TRNS,               KC_NO,
+        /*     Down                   Pad                    Up                     Nail                   Knuckle                DoubleDown */
+        /*RT*/ KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS,
+        /*LT*/ KC_TRNS,               KC_0,                  KC_TRNS,               KC_TRNS,               KC_TRNS,               KC_TRNS
+    ),
+
+    [SYMBOLS] = LAYOUT(
+        /*     Center                 North                  East                   South                  West                   Double */
+        /*R1*/ KC_LSFT,               KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*R2*/ KC_LCTL,               KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*R3*/ KC_LALT,               KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*R4*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*L1*/ LSFT(KC_EQUAL),        LSFT(KC_2),            LSFT(KC_RBRC),         LSFT(KC_6),            LSFT(KC_LBRC),         KC_NO,
+        /*L2*/ KC_MINUS,              LSFT(KC_5),            KC_RBRC,               LSFT(KC_3),            KC_LBRC,               KC_NO,
+        /*L3*/ KC_NO,                 LSFT(KC_4),            KC_BSLS,               LSFT(KC_1),            KC_EQUAL,              KC_NO,
+        /*L4*/ LSFT(KC_GRAVE),        LSFT(KC_8),            KC_NO,                 KC_SCLN,               KC_NO,                 KC_NO,
+        /*     Down                   Pad                    Up                     Nail                   Knuckle                DoubleDown */
+        /*RT*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*LT*/ LSFT(KC_MINUS),        LSFT(KC_9),            KC_NO,                 LSFT(KC_0),            KC_NO,                 KC_NO
+    ),
+
     [FUNC] = LAYOUT(
-        /*Center           North           East            South           West            Double*/
-        /*R1*/ KC_F7            , KC_NO             , KC_F16           , KC_F17         , KC_F6           , KC_NO           ,
-        /*R2*/ KC_F8            , KC_NO             , KC_NO            , KC_F18         , KC_NO           , KC_NO           ,
-        /*R3*/ KC_F9            , KC_NO             , KC_NO            , KC_F19         , KC_NO           , KC_NO           ,
-        /*R4*/ KC_F10           , KC_NO             , KC_NO            , KC_F20         , KC_NO           , KC_NO           ,
-        /*L1*/ KC_F4            , KC_F24            , KC_F5            , KC_F14         , KC_F15          , KC_NO           ,
-        /*L2*/ KC_F3            , KC_F23            , KC_F10           , KC_F13         , KC_NO           , KC_NO           ,
-        /*L3*/ KC_F2            , KC_F22            , KC_NO            , KC_F12         , KC_NO           , KC_NO           ,
-        /*L4*/ KC_F1            , KC_F21            , KC_NO            , KC_F11         , KC_NO           , KC_NO           ,
-        /*Down             Pad             Up              Nail            Knuckle         DoubleDown*/
-        /*RT*/ KC_TRNS          , KC_TRNS           , KC_TRNS          , KC_TRNS        , KC_TRNS         , KC_TRNS         ,
-        /*LT*/ KC_TRNS          , KC_TRNS           , KC_TRNS          , KC_TRNS        , KC_TRNS         , KC_TRNS         
-        ),
+        /*     Center                 North                  East                   South                  West                   Double */
+        /*R1*/ KC_LSFT,               KC_F14,                KC_NO,                 KC_F13,                KC_NO,                 KC_NO,
+        /*R2*/ KC_LCTL,               KC_F16,                KC_NO,                 KC_F15,                KC_NO,                 KC_NO,
+        /*R3*/ KC_LALT,               KC_F18,                KC_NO,                 KC_F17,                KC_NO,                 KC_NO,
+        /*R4*/ KC_F19,                KC_F20,                KC_NO,                 KC_LGUI,               KC_NO,                 KC_NO,
+        /*L1*/ KC_F6,                 KC_F9,                 KC_NO,                 KC_F3,                 KC_NO,                 KC_NO,
+        /*L2*/ KC_F5,                 KC_F8,                 KC_NO,                 KC_F2,                 KC_NO,                 KC_NO,
+        /*L3*/ KC_F4,                 KC_F7,                 KC_NO,                 KC_F1,                 KC_NO,                 KC_NO,
+        /*L4*/ KC_F11,                KC_F12,                KC_NO,                 KC_F10,                KC_NO,                 KC_NO,
+        /*     Down                   Pad                    Up                     Nail                   Knuckle                DoubleDown */
+        /*RT*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*LT*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO
+    ),
 
     [BOARD_CONFIG] = LAYOUT(
-        /*         Center              North               East                South               West                (XXX)               */
-        /*R1*/     KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_NO,
-        /*R2*/     KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_NO,
-        /*R3*/     KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_NO,
-        /*R4*/     KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_NO,
-        /*L1*/     SV_OUTPUT_STATUS,   KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_NO,
-        /*L2*/     KC_TRNS,            SV_RIGHT_DPI_INC,   KC_TRNS,            SV_RIGHT_DPI_DEC,   KC_TRNS,            KC_NO,
-        /*L3*/     KC_TRNS,            SV_LEFT_DPI_INC,    KC_TRNS,            SV_LEFT_DPI_DEC,    KC_TRNS,            KC_NO,
-        /*L4*/     KC_TRNS,            KC_TRNS, KC_TRNS,   KC_TRNS,            KC_TRNS,            KC_NO,
+        /*     Center                 North                  East                   South                  West                   Double */
+        /*R1*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*R2*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*R3*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*R4*/ KC_NO,                 SV_RIGHT_DPI_INC,      KC_NO,                 SV_RIGHT_DPI_DEC,      KC_NO,                 KC_NO,
+        /*L1*/ DF(13),                KC_NO,                 KC_NO,                 DF(NORMAL),            KC_NO,                 KC_NO,
+        /*L2*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*L3*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*L4*/ SV_LEFT_SCROLL_TOGGLE, SV_LEFT_DPI_INC,       KC_NO,                 SV_LEFT_DPI_DEC,       KC_NO,                 KC_NO,
+        /*     Down                   Pad                    Up                     Nail                   Knuckle                DoubleDown */
+        /*RT*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*LT*/ KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO
+    ),
 
-        /*        Down                Pad                 Up                  Nail                Knuckle             Double Down         */
-        /* RT */  KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,
-        /* LT */  KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS,            KC_TRNS
-      ),
-
-    /* ===== MBO ===== */
     [MBO] = LAYOUT(
-        /*      Center           North               East                South                West                Double*/
-        /*R1*/ KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_NO             ,
-        /*R2*/ KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_NO             ,
-        /*R3*/ KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_NO             ,
-        /*R4*/ KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_NO             ,
-        /*L1*/ KC_BTN1           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_NO             ,
-        /*L2*/ KC_BTN3           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_NO             ,
-        /*L3*/ KC_BTN2           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_NO             ,
-        /*L4*/ KC_TRNS           , KC_TRNS           , KC_TRNS           , SV_SNIPER_3       , KC_TRNS           , KC_NO             ,
-        
-        /*     Down               Pad                Up                  Nail                Knuckle             DoubleDown */
-        /*RT*/ KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           , KC_TRNS           ,
-        /*LT*/ KC_TRNS           , KC_BTN1           , KC_TRNS           , KC_BTN2           , KC_TRNS           , KC_TRNS          
-        ),
+        /*     Center                 North                  East                   South                  West                   Double */
+        /*R1*/ KC_LSFT,               SV_RIGHT_DPI_INC,      KC_WFWD,               SV_RIGHT_DPI_DEC,      KC_WBAK,               KC_NO,
+        /*R2*/ KC_LCTL,               KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*R3*/ KC_LALT,               KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,                 KC_NO,
+        /*R4*/ KC_LGUI,               KC_NO,                 KC_NO,                 SV_SCROLL_HOLD,        KC_NO,                 KC_NO,
+        /*L1*/ KC_LSFT,               SV_LEFT_DPI_INC,       KC_NO,                 SV_LEFT_DPI_DEC,       KC_NO,                 KC_NO,
+        /*L2*/ KC_LCTL,               KC_NO,                 KC_NO,                 SV_SNIPER_2,           KC_NO,                 KC_NO,
+        /*L3*/ KC_LALT,               KC_NO,                 KC_NO,                 SV_SNIPER_3,           KC_NO,                 KC_NO,
+        /*L4*/ KC_LGUI,               KC_NO,                 KC_NO,                 SV_SNIPER_5,           KC_NO,                 KC_NO,
+        /*     Down                   Pad                    Up                     Nail                   Knuckle                DoubleDown */
+        /*RT*/ TO(NORMAL),            KC_BTN1,               KC_NO,                 KC_BTN2,               KC_BTN3,               KC_TRNS,
+        /*LT*/ TO(NORMAL),            KC_BTN1,               SV_SCROLL_HOLD,        KC_BTN2,               KC_BTN3,               KC_TRNS
+    ),
 };
 #endif
 
